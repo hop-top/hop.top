@@ -36,7 +36,7 @@ configuration, trust boundaries, and the registry model.
 
 ## Development
 
-Requirements: Node.js 22 or newer and npm. The site requires Node.js 22.12 or newer.
+Requirements: Node.js 22 or newer and pnpm. The site requires Node.js 22.12 or newer.
 
 ### Dev container
 
@@ -58,39 +58,40 @@ The background server log is written to `/tmp/hop-top-site.log` inside the
 container.
 
 The same environment can be used without a container by installing Devbox and running
-`devbox shell` from the repository root. npm is supplied by the pinned Node.js package.
+`devbox shell` from the repository root. pnpm is pinned in `devbox.json`; it runs the version `packageManager` in
+`package.json` names.
 
 ### Manual setup
 
 Install each deployable's dependencies:
 
 ```sh
-npm install
-npm --prefix apps/cli install
-npm --prefix apps/router install
-npm --prefix apps/docs-router install
-npm --prefix apps/site install
+pnpm install
+pnpm -C apps/cli install
+pnpm -C apps/router install
+pnpm -C apps/docs-router install
+pnpm -C apps/site install
 ```
 
 Run the same checks represented in CI:
 
 ```sh
-npm run lint
-npm test
-npm --prefix apps/router test
-npm --prefix apps/docs-router test
-npm --prefix apps/site test
-npm run test:e2e
-npm --prefix apps/cli run build
-npm --prefix apps/site run build
+pnpm run lint
+pnpm test
+pnpm -C apps/router test
+pnpm -C apps/docs-router test
+pnpm -C apps/site test
+pnpm run test:e2e
+pnpm -C apps/cli run build
+pnpm -C apps/site run build
 ```
 
 Run a service locally:
 
 ```sh
-npm --prefix apps/router run dev
-npm --prefix apps/docs-router run dev
-npm --prefix apps/site run dev
+pnpm -C apps/router run dev
+pnpm -C apps/docs-router run dev
+pnpm -C apps/site run dev
 ```
 
 ## Adding or updating a project
@@ -134,7 +135,7 @@ deployments trigger live vanity-import checks; those checks also run weekly.
 The site is configured as the `hop-top-site` Cloudflare Pages project. Its
 Cloudflare build root must be `apps/site`. The docs router has its own Wrangler
 configuration, owns `docs.hop.top` as a custom domain, and can be deployed with
-`npm --prefix apps/docs-router run deploy`. It has no automatic deployment workflow
+`pnpm -C apps/docs-router run deploy`. It has no automatic deployment workflow
 in this repository.
 
 Cloudflare credentials are required for manual deployment. Never commit Worker secrets.
