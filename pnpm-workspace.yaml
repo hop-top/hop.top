@@ -1,0 +1,7 @@
+# dependencies whose install scripts may run; these work from their
+# platform packages
+allowBuilds:
+  esbuild: false
+
+engineStrict: true
+saveExact: true

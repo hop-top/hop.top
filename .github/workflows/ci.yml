@@ -16,38 +16,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v6.1.0
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Install dependencies
         run: |
-          npm ci
-          npm --prefix apps/cli ci
-          npm --prefix apps/router ci
-          npm --prefix apps/docs-router ci
-          npm --prefix apps/site ci
+          pnpm install --frozen-lockfile
+          pnpm -C apps/cli install --frozen-lockfile
+          pnpm -C apps/router install --frozen-lockfile
+          pnpm -C apps/docs-router install --frozen-lockfile
+          pnpm -C apps/site install --frozen-lockfile
 
       - name: Lint
-        run: npm run lint
+        run: pnpm run lint
 
       - name: Test (root)
-        run: npm test
+        run: pnpm test
 
       - name: Test (router)
-        run: npm --prefix apps/router test
+        run: pnpm -C apps/router test
 
       - name: Test (docs-router)
-        run: npm --prefix apps/docs-router test
+        run: pnpm -C apps/docs-router test
 
       - name: Test (site)
-        run: npm --prefix apps/site test
+        run: pnpm -C apps/site test
 
       - name: Test (E2E)
-        run: npm run test:e2e
+        run: pnpm run test:e2e
 
       - name: Build (CLI)
-        run: npm --prefix apps/cli run build
+        run: pnpm -C apps/cli run build
 
       - name: Build (site)
-        run: npm --prefix apps/site run build
+        run: pnpm -C apps/site run build

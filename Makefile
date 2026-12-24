@@ -12,19 +12,19 @@ SITE_TMUX_DIR ?= /tmp/ht-tmux
 check: lint test build links
 
 build:
-	npm --prefix apps/cli run build
-	npm --prefix apps/docs-router run typecheck
-	npm --prefix apps/site run build
+	pnpm -C apps/cli run build
+	pnpm -C apps/docs-router run typecheck
+	pnpm -C apps/site run build
 
 test:
-	npm test
-	npm --prefix apps/router test
-	npm --prefix apps/docs-router test
-	npm --prefix apps/site test
-	npm run test:e2e
+	pnpm test
+	pnpm -C apps/router test
+	pnpm -C apps/docs-router test
+	pnpm -C apps/site test
+	pnpm run test:e2e
 
 lint:
-	npm run lint
+	pnpm run lint
 
 links:
 	@if command -v lychee >/dev/null 2>&1; then \
@@ -38,11 +38,11 @@ links:
 	fi
 
 install:
-	npm ci
-	npm --prefix apps/cli ci
-	npm --prefix apps/router ci
-	npm --prefix apps/docs-router ci
-	npm --prefix apps/site ci
+	pnpm install --frozen-lockfile
+	pnpm -C apps/cli install --frozen-lockfile
+	pnpm -C apps/router install --frozen-lockfile
+	pnpm -C apps/docs-router install --frozen-lockfile
+	pnpm -C apps/site install --frozen-lockfile
 
 setup: install
 
@@ -50,7 +50,7 @@ post-create: install
 	$(MAKE) dev-start
 
 dev:
-	npm --prefix apps/site run dev -- --host $(SITE_HOST) --port $(SITE_PORT)
+	pnpm -C apps/site run dev --host $(SITE_HOST) --port $(SITE_PORT)
 
 dev-start:
 	@mkdir -p "$(SITE_TMUX_DIR)"
@@ -60,7 +60,7 @@ dev-start:
 	else \
 		TMUX_TMPDIR="$(SITE_TMUX_DIR)" \
 		tmux new-session -d -s "$(SITE_SESSION)" \
-			"npm --prefix apps/site run dev -- --host '$(SITE_HOST)' \
+			"pnpm -C apps/site run dev --host '$(SITE_HOST)' \
 			--port '$(SITE_PORT)' > '$(SITE_LOG_FILE)' 2>&1"; \
 		sleep 1; \
 		if TMUX_TMPDIR="$(SITE_TMUX_DIR)" \

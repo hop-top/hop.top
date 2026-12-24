@@ -1,0 +1,1 @@
+# own root: keeps pnpm from using the parent directory's settings

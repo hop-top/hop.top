@@ -58,7 +58,7 @@ describe('router-site handoff', () => {
 
   it('Astro builds successfully', async () => {
     // Verify Astro config + package.json exist (build itself is
-    // expensive; CI runs `npm run build` separately)
+    // expensive; CI runs `pnpm run build` separately)
     expect(
       existsSync(resolve(ROOT, 'apps/site/astro.config.mjs')),
     ).toBe(true);

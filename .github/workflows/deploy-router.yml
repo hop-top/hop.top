@@ -17,13 +17,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v6.1.0
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Install router dependencies
         working-directory: apps/router
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
