@@ -246,7 +246,7 @@ application under `apps/`. It then runs the root linter and all test suites,
 performs the cross-component tests, builds the CLI, and builds the Astro site.
 
 The Dev Container installs Devbox over the Debian base image. The root
-`devbox.json` pins Node.js 22; npm is provided with Node.js.
+`devbox.json` pins Node.js 22 and pnpm.
 VS Code terminals activate the Devbox environment automatically. The
 post-create lifecycle runs `make post-create`, which installs the root tooling
 and all four application package trees, then starts the Astro development
